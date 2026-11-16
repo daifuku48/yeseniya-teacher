@@ -12,9 +12,21 @@
 - **Качество:** ESLint (flat config, typescript-eslint strict), Prettier
 - **Пакетный менеджер:** npm
 
+## Дизайн и контент
+
+- **Макет:** Figma «Yesya — Landing» — https://www.figma.com/design/dMje3kn4TCB9bJkbt1Z734
+  (страница «Design System» — токены и компоненты, «Landing» — десктоп 1440, мобильный 375, попапы).
+- **Токены** (цвета, отступы, радиусы, типографика) — `src/app/styles/tokens.css`. Меняются синхронно
+  с переменными Figma; в компонентах — только `var(--…)`, без «сырых» значений цвета.
+- **Весь текст лендинга** — `src/features/landing/content.ts` (сейчас Lorem Ipsum). Компоненты текст
+  не хардкодят.
+- **Отправка заявок** — порт `LeadGateway`; сейчас подключён фейк `createFakeLeadGateway` в `src/app/App.tsx`.
+
 ## Команды
 
 ```bash
+npm run dev         # дев-сервер Vite на http://localhost:5173
+npm run build       # проверка типов + production-сборка в dist/
 npm run typecheck   # tsc --noEmit
 npm run lint        # eslint .
 npm run lint:fix    # eslint . --fix

@@ -1,0 +1,61 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-24);
+}
+
+.card {
+  gap: var(--space-24);
+}
+
+.rating {
+  display: flex;
+  gap: 4px;
+  color: var(--color-accent-bright);
+}
+
+.quote {
+  margin: 0;
+  flex-grow: 1;
+}
+
+.author {
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  background: var(--color-bg-tint);
+  border-radius: 50%;
+}
+
+.name {
+  font: var(--text-label);
+}
+
+.role {
+  font: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 1024px) {
+  .list {
+    display: flex;
+    gap: var(--space-16);
+    padding-bottom: var(--space-8);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .card {
+    flex: 0 0 min(384px, 85%);
+    scroll-snap-align: start;
+  }
+}

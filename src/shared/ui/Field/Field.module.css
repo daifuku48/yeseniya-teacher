@@ -1,0 +1,71 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.label {
+  font: var(--text-label);
+  color: var(--color-text-primary);
+}
+
+.control {
+  width: 100%;
+  padding: var(--space-16);
+  font: var(--text-body);
+  color: var(--color-text-primary);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.control::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.control:focus {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 1px var(--color-border-focus);
+}
+
+.textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.invalid,
+.invalid:focus {
+  border-color: var(--color-text-error);
+  box-shadow: 0 0 0 1px var(--color-text-error);
+}
+
+.message {
+  font: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+.error {
+  color: var(--color-text-error);
+}
+
+.checkbox {
+  display: flex;
+  gap: var(--space-12);
+  align-items: flex-start;
+  font: var(--text-small);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.checkboxInput {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-accent-primary);
+  cursor: pointer;
+}

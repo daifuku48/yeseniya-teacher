@@ -1,0 +1,21 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-32);
+  background: var(--color-bg-surface);
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.highlighted {
+  background: var(--color-bg-soft);
+  border-color: var(--color-accent-primary);
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: var(--space-24);
+  }
+}

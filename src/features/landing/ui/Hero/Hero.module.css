@@ -1,0 +1,135 @@
+.hero {
+  padding: var(--section-padding) var(--gutter);
+  background: var(--gradient-hero);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 520px;
+  gap: var(--space-64);
+  align-items: center;
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  align-items: flex-start;
+}
+
+.badge {
+  display: inline-flex;
+  gap: var(--space-8);
+  align-items: center;
+  padding: var(--space-8) var(--space-16);
+  font: var(--text-label);
+  background: var(--color-bg-surface);
+  border-radius: var(--radius-pill);
+}
+
+.badge::before {
+  width: 8px;
+  height: 8px;
+  content: '';
+  background: var(--color-accent-bright);
+  border-radius: 50%;
+}
+
+.title {
+  font: var(--text-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.subtitle {
+  max-width: 520px;
+  font: var(--text-body-l);
+  color: var(--color-text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+}
+
+.trust {
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+  font: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+.avatars {
+  display: flex;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  background: var(--color-bg-soft);
+  border: 2px solid var(--color-bg-surface);
+  border-radius: 50%;
+}
+
+.avatar + .avatar {
+  margin-left: -10px;
+}
+
+.avatar:nth-child(even) {
+  background: var(--color-bg-tint);
+}
+
+.visual {
+  height: 600px;
+}
+
+@media (max-width: 1024px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .visual {
+    height: 480px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding-top: var(--space-32);
+    padding-bottom: var(--space-48);
+  }
+
+  .content {
+    gap: var(--space-24);
+  }
+
+  .badge {
+    padding: 6px 14px;
+    font: var(--text-small);
+  }
+
+  .subtitle {
+    font: var(--text-body);
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: var(--space-12);
+    width: 100%;
+  }
+
+  .actions > * {
+    width: 100%;
+  }
+
+  .trust {
+    display: none;
+  }
+
+  .visual {
+    height: 400px;
+  }
+}
