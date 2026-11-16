@@ -20,7 +20,12 @@
   с переменными Figma; в компонентах — только `var(--…)`, без «сырых» значений цвета.
 - **Весь текст лендинга** — `src/features/landing/content.ts` (сейчас Lorem Ipsum). Компоненты текст
   не хардкодят.
-- **Отправка заявок** — порт `LeadGateway`; сейчас подключён фейк `createFakeLeadGateway` в `src/app/App.tsx`.
+- **Отправка заявок** — порт `LeadGateway`. Реализация выбирается в `src/app/App.tsx`: если задан
+  `VITE_API_URL` — `createHttpLeadGateway` (заявки уходят в CRM-бекенд `../yesya-project-backend`,
+  `POST /api/leads`), иначе в dev-режиме — фейк `createFakeLeadGateway`. Production-сборка без
+  `VITE_API_URL` падает намеренно (fail fast). Env читается только через `src/app/config.ts`.
+- **Локальный запуск с бекендом:** `cp .env.example .env`, в `../yesya-project-backend` —
+  `npm run db:up && npm run db:migrate && npm run dev`, затем здесь `npm run dev`.
 
 ## Команды
 
