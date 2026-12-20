@@ -31,4 +31,14 @@ describe('LandingPage', () => {
       within(contact).getByRole('button', { name: LANDING_CONTENT.contact.submit }),
     ).toBeInTheDocument();
   });
+
+  it('offers every course, including A2, as a form option', () => {
+    renderPage();
+
+    const select = screen.getByLabelText('Який напрямок тебе цікавить?');
+    for (const course of LANDING_CONTENT.groups.courses) {
+      expect(within(select).getByRole('option', { name: course.title })).toBeInTheDocument();
+    }
+    expect(within(select).getByRole('option', { name: 'A2 — Загальний курс' })).toBeInTheDocument();
+  });
 });

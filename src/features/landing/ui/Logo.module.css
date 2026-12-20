@@ -10,7 +10,6 @@
   width: 36px;
   height: 36px;
   background: var(--gradient-mark);
-  border-radius: 50%;
 }
 
 @media (max-width: 767px) {

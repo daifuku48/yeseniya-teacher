@@ -1,91 +1,25 @@
-.section {
-  padding-top: 0;
-}
-
-.card {
+.inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 480px;
+  grid-template-columns: 1fr 1fr;
   gap: var(--space-64);
-  padding: var(--space-64);
-  color: var(--color-text-inverse);
-  background: var(--gradient-brand);
-  border-radius: var(--radius-lg);
+  align-items: start;
 }
 
-.info {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-24);
-}
-
-.overline {
-  font: var(--text-overline);
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-}
-
-.title {
-  font: var(--text-h2);
-  letter-spacing: var(--tracking-h2);
-}
-
-.subtitle {
-  font: var(--text-body-l);
-  opacity: 0.85;
-}
-
-.channels {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-16);
-  padding-top: var(--space-16);
-}
-
-.channel {
-  display: inline-flex;
-  gap: var(--space-12);
-  align-items: center;
-  font: var(--text-body-l);
-}
-
-.channel:hover {
-  text-decoration: underline;
-}
-
-.formCard {
+.form {
   padding: var(--space-32);
-  color: var(--color-text-primary);
-  background: var(--color-bg-surface);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  background: var(--color-bg-page);
+  border: 1px solid var(--color-border-default);
 }
 
 @media (max-width: 1024px) {
-  .card {
+  .inner {
     grid-template-columns: 1fr;
-    padding: var(--space-48);
+    gap: var(--space-32);
   }
 }
 
 @media (max-width: 767px) {
-  .card {
-    gap: var(--space-24);
-    padding: var(--space-24);
-  }
-
-  .subtitle {
-    font: var(--text-body);
-  }
-
-  .formCard {
-    padding: 20px;
-  }
-
-  .channels {
-    padding-top: 0;
-  }
-
-  .channel {
-    font: var(--text-body);
+  .form {
+    padding: var(--space-24) var(--space-16);
   }
 }

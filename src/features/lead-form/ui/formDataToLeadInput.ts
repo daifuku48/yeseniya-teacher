@@ -7,7 +7,8 @@ const readText = (data: FormData, key: string): string => {
 export const formDataToLeadInput = (data: FormData): Record<string, unknown> => ({
   name: readText(data, 'name'),
   phone: readText(data, 'phone'),
-  email: readText(data, 'email'),
+  telegram: readText(data, 'telegram'),
+  course: readText(data, 'course'),
   comment: readText(data, 'comment'),
   consent: data.get('consent') === 'on',
 });

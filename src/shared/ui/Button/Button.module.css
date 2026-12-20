@@ -4,10 +4,11 @@
   align-items: center;
   justify-content: center;
   font: var(--text-button);
-  letter-spacing: 0.2px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
   white-space: nowrap;
   cursor: pointer;
-  border: 1.5px solid transparent;
+  border: 2px solid transparent;
   border-radius: var(--radius-pill);
   transition:
     background-color 0.2s ease,
@@ -26,7 +27,7 @@
 }
 
 .l {
-  padding: var(--space-16) var(--space-32);
+  padding: 18px 36px;
 }
 
 .m {
@@ -44,12 +45,13 @@
 
 .secondary {
   color: var(--color-accent-text);
-  background: var(--color-bg-surface);
+  background: transparent;
   border-color: var(--color-accent-primary);
 }
 
 .secondary:hover:not(:disabled) {
-  background: var(--color-bg-soft);
+  color: var(--color-text-inverse);
+  background: var(--color-accent-primary);
 }
 
 .ghost {

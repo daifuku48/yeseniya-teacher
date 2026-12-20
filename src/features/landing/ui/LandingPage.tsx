@@ -1,39 +1,22 @@
-import { useState, type ReactElement } from 'react';
-import { CallbackModal } from '@/features/lead-form';
+import type { ReactElement } from 'react';
 import { About } from './About/About';
-import { Benefits } from './Benefits/Benefits';
 import { Contact } from './Contact/Contact';
-import { Faq } from './Faq/Faq';
 import { Footer } from './Footer/Footer';
-import { Gallery } from './Gallery/Gallery';
+import { Groups } from './Groups/Groups';
 import { Header } from './Header/Header';
 import { Hero } from './Hero/Hero';
-import { Prices } from './Prices/Prices';
-import { Reviews } from './Reviews/Reviews';
-import { Stats } from './Stats/Stats';
+import { Process } from './Process/Process';
 
-export const LandingPage = (): ReactElement => {
-  const [isCallbackOpen, setIsCallbackOpen] = useState(false);
-  const openCallback = (): void => {
-    setIsCallbackOpen(true);
-  };
-
-  return (
-    <>
-      <Header onRequestCallback={openCallback} />
-      <main>
-        <Hero onRequestCallback={openCallback} />
-        <Stats />
-        <About onRequestCallback={openCallback} />
-        <Benefits />
-        <Gallery />
-        <Prices />
-        <Reviews />
-        <Faq />
-        <Contact />
-      </main>
-      <Footer />
-      <CallbackModal isOpen={isCallbackOpen} onClose={() => setIsCallbackOpen(false)} />
-    </>
-  );
-};
+export const LandingPage = (): ReactElement => (
+  <>
+    <Header />
+    <main>
+      <Hero />
+      <About />
+      <Groups />
+      <Process />
+      <Contact />
+    </main>
+    <Footer />
+  </>
+);

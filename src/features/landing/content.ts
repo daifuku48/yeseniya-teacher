@@ -1,142 +1,133 @@
+import heroPhoto from './assets/hero.jpg';
 import type { LandingContent, Link } from './content.types';
 
 /**
- * Весь контент лендинга в одном месте. Сейчас — Lorem Ipsum.
+ * Весь контент лендинга в одном месте. Тексты — временные: заменить на настоящие.
  * Чтобы заполнить сайт реальными данными, достаточно поменять этот файл.
  */
-const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.';
-const LOREM_LONG =
-  'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.';
-
 const NAV: readonly Link[] = [
   { label: 'Про мене', href: '#about' },
-  { label: 'Переваги', href: '#benefits' },
-  { label: 'Ціни', href: '#prices' },
-  { label: 'Відгуки', href: '#reviews' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Групи', href: '#groups' },
+  { label: 'Як це працює', href: '#process' },
   { label: 'Контакти', href: '#contact' },
 ];
 
-const PHONE: Link = { label: '+380 00 000 00 00', href: 'tel:+380000000000' };
-const EMAIL: Link = { label: 'lorem@ipsum.com', href: 'mailto:lorem@ipsum.com' };
-const ADDRESS: Link = { label: 'Lorem, vul. Ipsum 0', href: '#contact' };
+const SIGN_UP: Link = { label: 'Записатись →', href: '#contact' };
 
 export const LANDING_CONTENT: LandingContent = {
-  brand: {
-    name: 'LOREM STUDIO',
-    tagline: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-  },
+  brand: { name: 'YESYA', handle: '@your_handle' },
   nav: NAV,
-  cta: 'Записатися',
+  cta: SIGN_UP,
   hero: {
-    badge: 'Lorem ipsum dolor sit amet',
-    title: 'Lorem ipsum dolor sit amet consectetur',
-    accent: 'dolor sit amet',
-    subtitle:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    primaryCta: 'Записатися на заняття',
-    secondaryCta: { label: 'Дізнатися більше', href: '#about' },
-    trust: 'Lorem ipsum 500+ dolor sit',
-    imageCaption: 'Фото героїні',
+    firstName: 'ЄСЕНІЯ',
+    lastName: 'ВЧИТЕЛЬКА',
+    tagline: 'Викладачка німецької мови 🇩🇪',
+    description: 'Пояснюю складне — просто. Тільки те, що справді потрібно знати.',
+    facts: [
+      { emoji: '🎓', title: '2 роки', text: 'досвіду викладання німецької' },
+      { emoji: '🏆', title: 'Іспити ÖIF', text: 'довела багатьох учнів до здачі рівнів A1–B2' },
+    ],
+    primaryCta: { label: 'Групи навчання', href: '#groups' },
+    secondaryCta: SIGN_UP,
+    photo: { src: heroPhoto, alt: 'Єсенія, викладачка німецької' },
   },
-  stats: [
-    { value: '10+', caption: 'Lorem ipsum dolor' },
-    { value: '500+', caption: 'Lorem ipsum dolor sit' },
-    { value: '3', caption: 'Lorem ipsum amet' },
-    { value: '98%', caption: 'Lorem ipsum consectetur' },
-  ],
   about: {
-    heading: { overline: 'Про мене', title: 'Lorem ipsum dolor sit amet', accent: 'sit amet' },
+    heading: { overline: 'Хто я', title: 'Привіт, я Єсенія', accent: 'Єсенія' },
     paragraphs: [
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla.',
-      'Cras mattis consectetur purus sit amet fermentum. Maecenas sed diam eget risus varius blandit sit amet non magna.',
+      'Я викладаю німецьку мову вже 2 роки. Допомагаю з нуля дійти до впевненої мови та підготуватися до іспитів.',
+      'Багато моїх учнів успішно склали іспити ÖIF рівнів A1–B2.',
     ],
-    highlights: [
-      'Lorem ipsum dolor sit amet',
-      'Consectetur adipiscing elit',
-      'Sed do eiusmod tempor',
+    facts: [
+      { emoji: '🇩🇪', title: 'Німецька мова', text: 'Викладаю 2 роки' },
+      { emoji: '🏆', title: 'Іспити ÖIF', text: 'Рівні A1–B2' },
     ],
-    imageCaption: 'Фото',
   },
-  benefits: {
+  groups: {
     heading: {
-      overline: 'Переваги',
-      title: 'Lorem ipsum dolor sit amet',
-      accent: 'dolor sit',
-      subtitle: LOREM,
+      overline: 'Навчання',
+      title: 'Групи навчання',
+      accent: 'навчання',
+      subtitle: 'Малі групи — живе спілкування, реальний прогрес',
     },
-    items: [
-      'Lorem ipsum dolor',
-      'Consectetur elit',
-      'Sed do eiusmod',
-      'Tempor incididunt',
-      'Ut labore et dolore',
-      'Magna aliqua',
-    ].map((title) => ({ title, text: LOREM })),
-  },
-  gallery: {
-    heading: { overline: 'Галерея', title: 'Lorem ipsum dolor sit', accent: 'dolor sit' },
-    images: ['Фото 1', 'Фото 2', 'Фото 3', 'Фото 4', 'Фото 5'],
-  },
-  prices: {
-    heading: {
-      overline: 'Ціни',
-      title: 'Lorem ipsum dolor sit amet',
-      accent: 'sit amet',
-      subtitle: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    price: { amount: '000 €', caption: 'за курс · 12 уроків' },
+    format: [
+      { value: '1,5 год', caption: 'кожен урок' },
+      { value: '2 рази', caption: 'на тиждень' },
+      { value: '6 осіб', caption: 'у групі' },
+      { value: 'Zoom', caption: 'онлайн' },
+    ],
+    courses: [
+      {
+        emoji: '📒',
+        title: 'A1 — Загальний курс',
+        levels: 'A1',
+        text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.',
+      },
+      {
+        emoji: '📕',
+        title: 'A2 — Загальний курс',
+        levels: 'A2',
+        text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.',
+      },
+      {
+        emoji: '📘',
+        title: 'B1 — Загальний курс',
+        levels: 'B1',
+        text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.',
+      },
+      {
+        emoji: '📗',
+        title: 'B2 — Загальний курс',
+        levels: 'B2',
+        text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.',
+      },
+      {
+        emoji: '🎯',
+        title: 'Підготовка до ÖIF',
+        levels: 'A1 · A2 · B1 · B2',
+        text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.',
+      },
+      {
+        emoji: '👤',
+        title: 'Індивідуальні заняття',
+        levels: 'A1 · A2 · B1 · B2',
+        text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.',
+      },
+    ],
+    undecided: {
+      title: 'Не знаєш який?',
+      text: 'Запишись на безкоштовну міні-зустріч у Zoom — познайомимось і підберемо курс.',
+      cta: { label: 'Записатись', href: '#contact' },
     },
-    plans: [
-      { name: 'Lorem', featured: false },
-      { name: 'Ipsum dolor', featured: true },
-      { name: 'Sit amet', featured: false },
-    ].map((plan) => ({
-      ...plan,
-      price: '0 000 ₴',
-      text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-      features: ['Lorem ipsum dolor sit', 'Lorem ipsum dolor sit', 'Lorem ipsum dolor sit'],
-    })),
   },
-  reviews: {
-    heading: { overline: 'Відгуки', title: 'Lorem ipsum dolor sit', accent: 'ipsum' },
-    items: ['Lorem Ipsum', 'Dolor Sit', 'Amet Consectetur'].map((name) => ({
-      name,
-      role: 'Lorem ipsum',
-      quote:
-        '«Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.»',
-    })),
-  },
-  faq: {
-    heading: { overline: 'FAQ', title: 'Lorem ipsum dolor sit amet?', accent: 'dolor sit' },
-    items: Array.from({ length: 5 }, () => ({
-      question: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit?',
-      answer: LOREM_LONG,
-    })),
+  process: {
+    heading: { overline: 'Як це працює', title: 'Як ми починаємо', accent: 'починаємо' },
+    steps: [
+      {
+        title: 'Безкоштовна міні-зустріч',
+        text: '15 хвилин у Zoom — знайомимось і відповідаю на всі питання. Без тиску.',
+      },
+      {
+        title: 'Безкоштовний пробний урок',
+        text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.',
+      },
+      {
+        title: 'Приймаєш рішення',
+        text: 'Тільки після пробного уроку вирішуєш — продовжуємо чи ні.',
+      },
+    ],
+    cta: { label: 'Записатись', href: '#contact' },
   },
   contact: {
     heading: {
       overline: 'Запис',
-      title: 'Lorem ipsum dolor sit amet consectetur',
+      title: 'Залиш контакт',
+      accent: 'контакт',
       subtitle:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus.',
+        'Залиш номер телефону і нік в Telegram — і я сама напишу тобі. Жодного спаму, тільки по справі.',
     },
-    formTitle: 'Lorem ipsum dolor',
-    submit: 'Надіслати заявку',
-    channels: [
-      { ...PHONE, icon: 'phone' },
-      { ...EMAIL, icon: 'mail' },
-      { ...ADDRESS, icon: 'pin' },
-    ],
+    submit: 'Надіслати заявку →',
+    undecidedOption: 'Не знаю — хочу порадитись',
   },
-  footer: {
-    columns: [
-      { title: 'Навігація', links: NAV.slice(0, 4) },
-      { title: 'Контакти', links: [PHONE, EMAIL, ADDRESS] },
-      {
-        title: 'Соцмережі',
-        links: ['Instagram', 'Telegram', 'TikTok'].map((label) => ({ label, href: '#' })),
-      },
-    ],
-    copyright: '© 2026 Lorem Studio',
-    privacy: { label: 'Політика конфіденційності', href: '#' },
-  },
+  footer: { copyright: '© 2026 YESYA' },
 };

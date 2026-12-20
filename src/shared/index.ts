@@ -1,13 +1,11 @@
 export { cx } from './lib/cx';
 export { err, ok, type Result } from './lib/result';
 export { Button, ButtonLink, type ButtonProps, type ButtonLinkProps } from './ui/Button/Button';
-export { Card } from './ui/Card/Card';
 export { Checkbox } from './ui/Field/Checkbox';
+export { Select } from './ui/Field/Select';
 export { TextArea } from './ui/Field/TextArea';
 export { TextField } from './ui/Field/TextField';
 export { Icon, type IconName } from './ui/Icon/Icon';
-export { ImagePlaceholder } from './ui/ImagePlaceholder/ImagePlaceholder';
-export { Modal } from './ui/Modal/Modal';
 export { AccentText } from './ui/Section/AccentText';
 export { Section, type SectionTone } from './ui/Section/Section';
 export { SectionHeading, type SectionHeadingContent } from './ui/Section/SectionHeading';

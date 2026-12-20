@@ -68,7 +68,11 @@ export const useLeadForm = (): UseLeadFormResult => {
     },
     onChange: (event) => {
       const { target } = event;
-      if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return;
+      const isField =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement;
+      if (!isField) return;
       const { name } = target;
       if (isLeadField(name)) setState((current) => clearFieldError(current, name));
     },

@@ -1,67 +1,60 @@
-import type { IconName, SectionHeadingContent } from '@/shared';
+import type { SectionHeadingContent } from '@/shared';
 
 export interface Link {
   readonly label: string;
   readonly href: string;
 }
 
+/** Короткий пункт с эмодзи-иконкой, заголовком и пояснением. */
+export interface Fact {
+  readonly emoji: string;
+  readonly title: string;
+  readonly text: string;
+}
+
+export interface Course {
+  readonly emoji: string;
+  readonly title: string;
+  readonly text: string;
+  readonly levels: string;
+}
+
 export interface LandingContent {
-  readonly brand: { readonly name: string; readonly tagline: string };
+  readonly brand: { readonly name: string; readonly handle: string };
   readonly nav: readonly Link[];
-  readonly cta: string;
+  readonly cta: Link;
   readonly hero: {
-    readonly badge: string;
-    readonly title: string;
-    readonly accent: string;
-    readonly subtitle: string;
-    readonly primaryCta: string;
+    readonly firstName: string;
+    readonly lastName: string;
+    readonly tagline: string;
+    readonly description: string;
+    readonly facts: readonly Fact[];
+    readonly primaryCta: Link;
     readonly secondaryCta: Link;
-    readonly trust: string;
-    readonly imageCaption: string;
+    readonly photo: { readonly src: string; readonly alt: string };
   };
-  readonly stats: readonly { readonly value: string; readonly caption: string }[];
   readonly about: {
     readonly heading: SectionHeadingContent;
     readonly paragraphs: readonly string[];
-    readonly highlights: readonly string[];
-    readonly imageCaption: string;
+    readonly facts: readonly Fact[];
   };
-  readonly benefits: {
+  readonly groups: {
     readonly heading: SectionHeadingContent;
-    readonly items: readonly { readonly title: string; readonly text: string }[];
+    readonly price: { readonly amount: string; readonly caption: string };
+    readonly format: readonly { readonly value: string; readonly caption: string }[];
+    readonly courses: readonly Course[];
+    readonly undecided: { readonly title: string; readonly text: string; readonly cta: Link };
   };
-  readonly gallery: { readonly heading: SectionHeadingContent; readonly images: readonly string[] };
-  readonly prices: {
+  readonly process: {
     readonly heading: SectionHeadingContent;
-    readonly plans: readonly {
-      readonly name: string;
-      readonly price: string;
-      readonly text: string;
-      readonly features: readonly string[];
-      readonly featured?: boolean;
-    }[];
-  };
-  readonly reviews: {
-    readonly heading: SectionHeadingContent;
-    readonly items: readonly {
-      readonly quote: string;
-      readonly name: string;
-      readonly role: string;
-    }[];
-  };
-  readonly faq: {
-    readonly heading: SectionHeadingContent;
-    readonly items: readonly { readonly question: string; readonly answer: string }[];
+    readonly steps: readonly { readonly title: string; readonly text: string }[];
+    readonly cta: Link;
   };
   readonly contact: {
     readonly heading: SectionHeadingContent;
-    readonly formTitle: string;
     readonly submit: string;
-    readonly channels: readonly (Link & { readonly icon: IconName })[];
+    /** Вариант выбора для тех, кто ещё не определился с курсом. */
+    readonly undecidedOption: string;
   };
-  readonly footer: {
-    readonly columns: readonly { readonly title: string; readonly links: readonly Link[] }[];
-    readonly copyright: string;
-    readonly privacy: Link;
-  };
+  readonly footer: { readonly copyright: string };
 }

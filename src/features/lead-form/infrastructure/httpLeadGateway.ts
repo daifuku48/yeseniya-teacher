@@ -17,7 +17,8 @@ const toRequestBody = (lead: Lead): string =>
   JSON.stringify({
     name: lead.name,
     phone: lead.phone,
-    email: lead.email ?? '',
+    telegram: lead.telegram,
+    course: lead.course ?? '',
     comment: lead.comment ?? '',
     consent: lead.consent,
   });

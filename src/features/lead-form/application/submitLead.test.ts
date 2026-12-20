@@ -4,7 +4,7 @@ import type { Lead } from '../domain/lead';
 import type { LeadDeliveryError, LeadGateway } from './ports';
 import { submitLead } from './submitLead';
 
-const validInput = { name: 'Олена', phone: '0671234567', consent: true };
+const validInput = { name: 'Олена', phone: '0671234567', telegram: '@olena_tg', consent: true };
 
 const createSpyGateway = (
   result: Result<void, LeadDeliveryError> = ok(undefined),

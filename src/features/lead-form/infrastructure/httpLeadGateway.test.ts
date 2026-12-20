@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest';
 import type { Lead } from '../domain/lead';
 import { createHttpLeadGateway } from './httpLeadGateway';
 
-const lead: Lead = { name: 'Олена', phone: '0671234567', consent: true };
+const lead: Lead = {
+  name: 'Олена',
+  phone: '0671234567',
+  telegram: '@olena_tg',
+  course: 'A2',
+  consent: true,
+};
 
 interface RecordedRequest {
   readonly url: string;
@@ -32,7 +38,14 @@ describe('createHttpLeadGateway', () => {
     expect(requests[0]?.url).toBe('https://api.example.com/api/leads');
     expect(requests[0]?.init?.method).toBe('POST');
     expect(requests[0]?.init?.body).toBe(
-      JSON.stringify({ name: 'Олена', phone: '0671234567', email: '', comment: '', consent: true }),
+      JSON.stringify({
+        name: 'Олена',
+        phone: '0671234567',
+        telegram: '@olena_tg',
+        course: 'A2',
+        comment: '',
+        consent: true,
+      }),
     );
   });
 

@@ -1,12 +1,8 @@
 import { useId, useState, type ReactElement } from 'react';
-import { Button, Icon } from '@/shared';
+import { ButtonLink, Icon } from '@/shared';
 import { LANDING_CONTENT } from '../../content';
 import { Logo } from '../Logo';
 import styles from './Header.module.css';
-
-interface HeaderProps {
-  readonly onRequestCallback: () => void;
-}
 
 const NavLinks = ({ onNavigate }: { readonly onNavigate?: () => void }): ReactElement => (
   <nav className={styles.nav} aria-label="Головне меню">
@@ -18,9 +14,10 @@ const NavLinks = ({ onNavigate }: { readonly onNavigate?: () => void }): ReactEl
   </nav>
 );
 
-export const Header = ({ onRequestCallback }: HeaderProps): ReactElement => {
+export const Header = (): ReactElement => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const panelId = useId();
+  const { cta } = LANDING_CONTENT;
   const closeMenu = (): void => {
     setIsMenuOpen(false);
   };
@@ -30,9 +27,9 @@ export const Header = ({ onRequestCallback }: HeaderProps): ReactElement => {
       <div className={styles.bar}>
         <Logo />
         <NavLinks />
-        <Button size="m" className={styles.desktopCta} onClick={onRequestCallback}>
-          {LANDING_CONTENT.cta}
-        </Button>
+        <ButtonLink size="m" className={styles.desktopCta} href={cta.href}>
+          {cta.label}
+        </ButtonLink>
         <button
           type="button"
           className={styles.menuButton}
@@ -46,15 +43,9 @@ export const Header = ({ onRequestCallback }: HeaderProps): ReactElement => {
       </div>
       <div id={panelId} className={styles.panel} hidden={!isMenuOpen}>
         <NavLinks onNavigate={closeMenu} />
-        <Button
-          fullWidth
-          onClick={() => {
-            closeMenu();
-            onRequestCallback();
-          }}
-        >
-          {LANDING_CONTENT.cta}
-        </Button>
+        <ButtonLink fullWidth href={cta.href} onClick={closeMenu}>
+          {cta.label}
+        </ButtonLink>
       </div>
     </header>
   );
